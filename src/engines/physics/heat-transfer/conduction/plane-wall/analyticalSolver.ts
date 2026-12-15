@@ -405,6 +405,10 @@ const energyRelativeResidual = energyScale === 0
       leftRate / energyScale
       + rightRate / energyScale
       + generationRate / energyScale,
+    ) / (
+      Math.abs(leftRate / energyScale)
+      + Math.abs(rightRate / energyScale)
+      + Math.abs(generationRate / energyScale)
     );
 
   const extrema = findExtrema(quadratic, c1, c2, length);
