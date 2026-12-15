@@ -1,4 +1,4 @@
-[12/14/2026 10:01 PM] ALIREZA: FUM TransportLab — Design System
+FUM TransportLab — Design System
 
 Document: Visual Design Specification
 Status: Approved — Initial Design Direction
