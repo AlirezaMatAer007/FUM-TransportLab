@@ -1,0 +1,71 @@
+import type { Language, Messages } from '../types';
+
+const fa: Messages = {
+  appSubtitle: 'آزمایشگاه انتقال حرارت و جرم',
+  skipToContent: 'پرش به محتوای اصلی',
+  primaryNavigation: 'ناوبری اصلی',
+  languageSwitcher: 'انتخاب زبان',
+  settings: 'تنظیمات (به‌زودی)',
+  nav: {
+    dashboard: 'داشبورد',
+    learning: 'یادگیری',
+    lessons: 'درس‌ها',
+    laboratory: 'آزمایشگاه',
+    solver: 'حل‌کننده مسئله',
+    exercises: 'تمرین‌ها',
+    formulas: 'برگه فرمول',
+    progress: 'پیشرفت',
+  },
+  welcomeEyebrow: 'مهندسی مواد',
+  welcomeTitle: 'به FUM TransportLab خوش آمدید',
+  welcomeText:
+    'یک محیط تعاملی آموزشی برای یادگیری و کاوش در انتقال حرارت و جرم با روش‌های تحلیلی و عددی، ویژهٔ دانشجویان کارشناسی مهندسی مواد.',
+  statusLabel: 'وضعیت توسعه',
+  statusText: 'مرحله ۱ — پوستهٔ برنامه',
+  heatTitle: 'انتقال حرارت',
+  heatDescription: 'هدایت، همرفت و تابش؛ از مسائل پایا تا گذرا.',
+  massTitle: 'انتقال جرم',
+  massDescription: 'نفوذ، قوانین فیک و انتقال جرم همرفتی در مواد.',
+  labTitle: 'دسترسی سریع به آزمایشگاه',
+  labDescription: 'پارامترها را تغییر دهید و پاسخ سامانه را به‌صورت تعاملی ببینید.',
+  openAction: 'باز کردن',
+  openLaboratory: 'ورود به آزمایشگاه',
+  comingSoonTitle: 'به‌زودی',
+  comingSoonText: 'این بخش در مراحل بعدی توسعه پیاده‌سازی می‌شود.',
+};
+
+const en: Messages = {
+  appSubtitle: 'Heat & Mass Transfer Lab',
+  skipToContent: 'Skip to main content',
+  primaryNavigation: 'Primary navigation',
+  languageSwitcher: 'Language',
+  settings: 'Settings (coming soon)',
+  nav: {
+    dashboard: 'Dashboard',
+    learning: 'Learning',
+    lessons: 'Lessons',
+    laboratory: 'Laboratory',
+    solver: 'Problem Solver',
+    exercises: 'Exercises',
+    formulas: 'Formula Sheet',
+    progress: 'Progress',
+  },
+  welcomeEyebrow: 'Materials Science & Engineering',
+  welcomeTitle: 'Welcome to FUM TransportLab',
+  welcomeText:
+    'An interactive learning environment for exploring heat and mass transfer through analytical and numerical methods, built for undergraduate Materials Science and Engineering students.',
+  statusLabel: 'Development status',
+  statusText: 'Milestone 1 — Application shell',
+  heatTitle: 'Heat Transfer',
+  heatDescription: 'Conduction, convection and radiation, from steady to transient problems.',
+  massTitle: 'Mass Transfer',
+  massDescription: 'Diffusion, Fick’s laws and convective mass transfer in materials.',
+  labTitle: 'Laboratory Quick Access',
+  labDescription: 'Adjust parameters and watch the system respond interactively.',
+  openAction: 'Open',
+  openLaboratory: 'Enter Laboratory',
+  comingSoonTitle: 'Coming soon',
+  comingSoonText: 'This section will be implemented in a later milestone.',
+};
+
+export const translations: Record<Language, Messages> = { fa, en };

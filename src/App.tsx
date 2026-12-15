@@ -1,42 +1,75 @@
-function App() {
-  return (
-    <div className="app-shell">
-      <header className="app-header">
-        <a className="brand" href="/" aria-label="FUM TransportLab">
-          <span className="brand-mark">TL</span>
-          <span className="brand-name">
-            <strong>FUM TransportLab</strong>
-            <small>آزمایشگاه یادگیری پدیده‌های انتقال</small>
-          </span>
-        </a>
+import { useLayoutEffect, useState } from 'react';
+import AppShell from './components/layout/AppShell';
+import Header from './components/layout/Header';
+import Sidebar from './components/layout/Sidebar';
+import ComingSoon from './components/pages/ComingSoon';
+import DashboardPlaceholder from './components/pages/DashboardPlaceholder';
+import { languageOptions, navigationItems } from './data/navigation';
+import { translations } from './i18n/translations';
+import type { Language, PageId, TextDirection } from './types';
 
-        <span className="app-version">نسخه توسعه</span>
-      </header>
+const STORAGE_KEY = 'fum-transportlab:language';
 
-      <main className="main-content">
-        <section className="welcome-section">
-          <span className="eyebrow">FUM · MATERIALS SCIENCE</span>
+const DIRECTIONS: Record<Language, TextDirection> = { fa: 'rtl', en: 'ltr' };
 
-          <h1>به TransportLab خوش آمدید</h1>
-
-          <p>
-            محیطی تعاملی برای یادگیری، تحلیل و شبیه‌سازی
-            پدیده‌های انتقال حرارت و جرم.
-          </p>
-
-          <div className="development-notice">
-            <span className="status-indicator" />
-            <span>پروژه در حال توسعه است.</span>
-          </div>
-        </section>
-      </main>
-
-      <footer className="app-footer">
-        <span>FUM TransportLab</span>
-        <span>Ferdowsi University of Mashhad</span>
-      </footer>
-    </div>
-  )
+function readStoredLanguage(): Language {
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    return stored === 'en' || stored === 'fa' ? stored : 'fa';
+  } catch {
+    return 'fa';
+  }
 }
 
-export default App
+export default function App() {
+  const [language, setLanguage] = useState<Language>(readStoredLanguage);
+  const [activePage, setActivePage] = useState<PageId>('dashboard');
+  const t = translations[language];
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.lang = language;
+    root.dir = DIRECTIONS[language];
+    try {
+      window.localStorage.setItem(STORAGE_KEY, language);
+    } catch {
+      // Storage may be unavailable (private mode); the preference simply won't persist.
+    }
+  }, [language]);
+
+  useLayoutEffect(() => {
+  document.title = `${t.nav[activePage]} · FUM TransportLab`;
+}, [t, activePage]);
+
+return (
+    <AppShell
+      skipLabel={t.skipToContent}
+      sidebar={
+        <Sidebar
+          items={navigationItems}
+          activePage={activePage}
+          labels={t.nav}
+          navLabel={t.primaryNavigation}
+          subtitle={t.appSubtitle}
+          onNavigate={setActivePage}
+        />
+      }
+      header={
+        <Header
+          title={t.nav[activePage]}
+          language={language}
+          languages={languageOptions}
+          languageLabel={t.languageSwitcher}
+          settingsLabel={t.settings}
+          onLanguageChange={setLanguage}
+        />
+      }
+    >
+      {activePage === 'dashboard' ? (
+        <DashboardPlaceholder t={t} onNavigate={setActivePage} />
+      ) : (
+        <ComingSoon title={t.comingSoonTitle} text={t.comingSoonText} />
+      )}
+    </AppShell>
+  );
+}
